@@ -84,7 +84,7 @@ class GboardLanFtpServerPatchContractTest {
 
         assertEquals(1, rows.size)
         assertEquals(LAN_FTP_DESCRIPTION, rows.single()["description"].asString)
-        assertTrue(rows.single()["use"].asBoolean)
+        assertFalse(rows.single()["use"].asBoolean)
     }
 
     private fun repositoryRoot(): Path {

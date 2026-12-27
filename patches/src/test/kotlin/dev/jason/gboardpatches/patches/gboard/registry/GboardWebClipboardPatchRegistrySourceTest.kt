@@ -60,7 +60,7 @@ class GboardWebClipboardPatchRegistrySourceTest {
         val rows = patches.filter { it.get("name").asString == "Web Clipboard" }
         assertEquals(1, rows.size)
         val row = rows.single()
-        assertTrue(row.get("use").asBoolean)
+        assertFalse(row.get("use").asBoolean)
         assertEquals(WEB_CLIPBOARD_DESCRIPTION, row.get("description").asString)
         val compatiblePackages = row.getAsJsonObject("compatiblePackages")
         assertEquals(setOf(GBOARD_PACKAGE), compatiblePackages.keySet())
