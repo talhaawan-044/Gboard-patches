@@ -145,7 +145,9 @@ public final class GboardWebClipboardCaptureBootstrap {
                 return;
             }
             ClipData clipData = currentClipboardData(clipboardManager);
-            if (clipData == null || isWebClipboardEcho(clipData)) {
+            if (clipData == null
+                    || isWebClipboardEcho(clipData)
+                    || WebClipboardSensitivity.isSensitive(clipData)) {
                 return;
             }
             Uri imageUri = extractImageClipUri(context, clipData);

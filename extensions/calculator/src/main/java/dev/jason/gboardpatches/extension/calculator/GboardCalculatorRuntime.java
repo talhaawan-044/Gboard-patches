@@ -6,7 +6,9 @@ import android.content.Context;
 import android.inputmethodservice.InputMethodService;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.InputType;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.FrameLayout;
 import android.widget.Toast;
@@ -93,6 +95,10 @@ public final class GboardCalculatorRuntime {
                     return;
                 }
             }
+            if (isPasswordField(service != null ? service.getCurrentInputEditorInfo() : null)) {
+                hideSuggestionNow();
+                return;
+            }
             InputConnection connection = service != null
                     ? service.getCurrentInputConnection() : null;
             CharSequence beforeCursor = connection != null
@@ -164,6 +170,10 @@ public final class GboardCalculatorRuntime {
                 service = activeService.get();
                 inputView = activeInputView.get();
             }
+            if (isPasswordField(service != null ? service.getCurrentInputEditorInfo() : null)) {
+                hideSuggestionNow();
+                return;
+            }
             InputConnection connection = service != null
                     ? service.getCurrentInputConnection() : null;
             if (!shown.matchesCurrent(
@@ -229,6 +239,27 @@ public final class GboardCalculatorRuntime {
         if (inputView instanceof FrameLayout host) {
             GboardCalculatorSuggestionView.removeFrom(host);
         }
+    }
+
+    static boolean isPasswordField(EditorInfo editorInfo) {
+        if (editorInfo == null) {
+            return false;
+        }
+        return isPasswordInputType(editorInfo.inputType);
+    }
+
+    static boolean isPasswordInputType(int inputType) {
+        int inputClass = inputType & InputType.TYPE_MASK_CLASS;
+        int variation = inputType & InputType.TYPE_MASK_VARIATION;
+        if (inputClass == InputType.TYPE_CLASS_TEXT) {
+            return variation == InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    || variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                    || variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD;
+        }
+        if (inputClass == InputType.TYPE_CLASS_NUMBER) {
+            return variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD;
+        }
+        return false;
     }
 
     private static void postToMain(Runnable action) {

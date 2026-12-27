@@ -24,7 +24,7 @@ class GboardLanFtpServerPatchContractTest {
 
         assertEquals("FTP Server", patch.name)
         assertEquals(LAN_FTP_DESCRIPTION, patch.description)
-        assertTrue(patch.default)
+        assertFalse(patch.default)
         assertTrue(patch.options.isEmpty())
         assertEquals(
             setOf(

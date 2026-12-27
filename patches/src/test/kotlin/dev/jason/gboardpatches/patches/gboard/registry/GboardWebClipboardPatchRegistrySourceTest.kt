@@ -25,7 +25,7 @@ class GboardWebClipboardPatchRegistrySourceTest {
         val patch = gboardWebClipboardPatch
         assertEquals("Web Clipboard", patch.name)
         assertEquals(WEB_CLIPBOARD_DESCRIPTION, patch.description)
-        assertTrue(patch.default)
+        assertFalse(patch.default)
         assertTrue(patch.options.isEmpty())
 
         val expectedDependencies = listOf(

@@ -20,7 +20,7 @@ class GboardSnippetsAndSecondToolbarPatchContractTest {
             it.name == "Snippets & Scripts"
         }
         assertSame(gboardCustomTopRowSwipePatch, patch)
-        assertTrue(patch.default)
+        assertFalse(patch.default)
         assertTrue(patch.dependencies.contains(gboardTopRowSwipeFeatureMarkerPatch))
         assertTrue(patch.dependencies.contains(gboardTopRowPanelLifecyclePatch))
         assertTrue(patch.dependencies.contains(gboardAccessPointContributionsPatch))

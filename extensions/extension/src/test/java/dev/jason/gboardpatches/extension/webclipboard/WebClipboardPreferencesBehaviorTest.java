@@ -89,7 +89,7 @@ public final class WebClipboardPreferencesBehaviorTest {
             WebClipboardPreferences.ensureDefaults(preferences);
 
             String code = WebClipboardPreferences.getPairingCode(preferences);
-            Assert.assertTrue("stored=" + stored + ", code=" + code, code.matches("[0-9]{4}"));
+            Assert.assertTrue("stored=" + stored + ", code=" + code, code.matches("[0-9]{6}"));
             Assert.assertEquals(code, preferences.getAll().get(
                     WebClipboardPreferences.PREF_KEY_PAIRING_CODE));
         }
@@ -163,7 +163,7 @@ public final class WebClipboardPreferencesBehaviorTest {
         WebClipboardPreferences.ensureDefaults(preferences);
 
         Assert.assertTrue(WebClipboardPreferences.isPairingRequired(preferences));
-        Assert.assertTrue(WebClipboardPreferences.getPairingCode(preferences).matches("\\d{4}"));
+        Assert.assertTrue(WebClipboardPreferences.getPairingCode(preferences).matches("\\d{6}"));
         Assert.assertNotEquals(
                 WebClipboardPreferences.DEFAULT_PAIRING_CODE,
                 WebClipboardPreferences.getPairingCode(preferences));

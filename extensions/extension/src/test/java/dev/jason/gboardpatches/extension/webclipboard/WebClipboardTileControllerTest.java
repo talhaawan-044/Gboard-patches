@@ -92,7 +92,7 @@ public final class WebClipboardTileControllerTest {
         InMemorySharedPreferences preferences = new InMemorySharedPreferences();
 
         Assert.assertTrue(WebClipboardPreferences.isPairingRequired(preferences));
-        Assert.assertTrue(WebClipboardPreferences.getPairingCode(preferences).matches("\\d{4}"));
+        Assert.assertTrue(WebClipboardPreferences.getPairingCode(preferences).matches("\\d{6}"));
 
         String generatedCode = WebClipboardPreferences.getPairingCode(preferences);
         WebClipboardPreferences.setPairingRequired(preferences, true);
@@ -104,12 +104,12 @@ public final class WebClipboardTileControllerTest {
     }
 
     @Test
-    public void regeneratingPairingCodeStoresFourDigitNumericCode() {
+    public void regeneratingPairingCodeStoresSixDigitNumericCode() {
         InMemorySharedPreferences preferences = new InMemorySharedPreferences();
 
         String code = WebClipboardPreferences.regeneratePairingCode(preferences);
 
-        Assert.assertTrue(code.matches("\\d{4}"));
+        Assert.assertTrue(code.matches("\\d{6}"));
         Assert.assertEquals(code, WebClipboardPreferences.getPairingCode(preferences));
     }
 

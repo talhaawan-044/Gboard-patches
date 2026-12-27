@@ -23,7 +23,7 @@ public final class WebClipboardPreferences {
     public static final int DEFAULT_PORT = 8080;
     public static final boolean DEFAULT_RUNTIME_ACTIVE = false;
     public static final boolean DEFAULT_PAIRING_REQUIRED = true;
-    public static final String DEFAULT_PAIRING_CODE = "0000";
+    public static final String DEFAULT_PAIRING_CODE = "";
     public static final String DEFAULT_LOOPBACK_INGRESS_TOKEN = "";
 
     private static final int LOOPBACK_INGRESS_TOKEN_BYTES = 32;

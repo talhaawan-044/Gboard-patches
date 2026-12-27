@@ -35,21 +35,22 @@ public final class WebClipboardPairingCodePolicyTest {
     }
 
     @Test
-    public void generatedCodesAreFourDigits() {
+    public void generatedCodesAreSixDigits() {
         SecureRandom random = new SecureRandom();
         for (int index = 0; index < 500; index++) {
             String code = WebClipboardPairingCodePolicy.generate(random);
-            Assert.assertTrue(code, code.matches("[0-9]{4}"));
+            Assert.assertTrue(code, code.matches("[0-9]{6}"));
             Assert.assertTrue(WebClipboardPairingCodePolicy.isGeneratedFormat(code));
         }
-        Assert.assertTrue(WebClipboardPairingCodePolicy.generate(null).matches("[0-9]{4}"));
+        Assert.assertTrue(WebClipboardPairingCodePolicy.generate(null).matches("[0-9]{6}"));
     }
 
     @Test
     public void onlyGeneratedFormatCodesAdvertiseTheirLength() {
-        Assert.assertEquals(4, WebClipboardPairingCodePolicy.advertisedLength("0042"));
+        Assert.assertEquals(6, WebClipboardPairingCodePolicy.advertisedLength("004219"));
+        Assert.assertEquals(0, WebClipboardPairingCodePolicy.advertisedLength("0042"));
         Assert.assertEquals(0, WebClipboardPairingCodePolicy.advertisedLength("12345"));
-        Assert.assertEquals(0, WebClipboardPairingCodePolicy.advertisedLength("12a4"));
+        Assert.assertEquals(0, WebClipboardPairingCodePolicy.advertisedLength("12a456"));
         Assert.assertEquals(0, WebClipboardPairingCodePolicy.advertisedLength("abcdefgh"));
         Assert.assertEquals(0, WebClipboardPairingCodePolicy.advertisedLength(""));
         Assert.assertEquals(0, WebClipboardPairingCodePolicy.advertisedLength(null));

@@ -15,8 +15,8 @@ import java.util.Locale;
 public final class WebClipboardPairingCodePolicy {
     public static final int MIN_LENGTH = 4;
     public static final int MAX_LENGTH = 20;
-    public static final int GENERATED_LENGTH = 4;
-    private static final int GENERATED_CODE_BOUND = 10_000;
+    public static final int GENERATED_LENGTH = 6;
+    private static final int GENERATED_CODE_BOUND = 1_000_000;
     private static final String OVERSIZED_ATTEMPT = "#oversized";
 
     private WebClipboardPairingCodePolicy() {
@@ -62,7 +62,7 @@ public final class WebClipboardPairingCodePolicy {
 
     public static String generate(SecureRandom random) {
         SecureRandom source = random == null ? new SecureRandom() : random;
-        return String.format(Locale.US, "%04d", source.nextInt(GENERATED_CODE_BOUND));
+        return String.format(Locale.US, "%06d", source.nextInt(GENERATED_CODE_BOUND));
     }
 
     /**

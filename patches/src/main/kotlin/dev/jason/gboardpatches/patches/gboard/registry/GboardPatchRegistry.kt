@@ -306,7 +306,7 @@ val gboardFloatingWebSearchPatch = gboardPublicResourcePatch(
     name = "Floating Web Search",
     description = "直接從 Gboard 開啟懸浮網頁，快速搜尋需要的資訊。\n" +
         "Open a floating web page directly from Gboard to quickly search for the information you need.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -525,7 +525,7 @@ val gboardCustomThemePatch = gboardPublicResourcePatch(
     name = "Custom Theme",
     description = "支援匯入自訂 ZIP 主題，並支援從 Rboard 官方儲存庫匯入精美主題。\n" +
         "Import custom ZIP themes and beautiful themes from the official Rboard repository.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
     dependsOn(
@@ -572,7 +572,7 @@ val gboardCustomTopRowSwipePatch = gboardPublicResourcePatch(
     name = "Snippets & Scripts",
     description = "透過工具列懸浮面板輸入常用文字片段或執行 JavaScript 腳本\n" +
         "Insert saved text snippets or run JavaScript scripts from the toolbar floating panel.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -693,7 +693,7 @@ val gboardWebClipboardPatch = gboardPublicResourcePatch(
     featureId = "web_clipboard",
     name = "Web Clipboard",
     description = "新增手機自架的 Web Clipboard，支援瀏覽器同步、配對碼與快速設定開關\nAdd the phone-hosted Web Clipboard with browser sync, pairing, and a Quick Settings Tile.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -712,7 +712,7 @@ val gboardLanFtpServerPatch = gboardPublicResourcePatch(
     name = "FTP Server",
     description = "新增區域網路 FTP 伺服器，支援檔案瀏覽、傳輸與下載續傳\n" +
         "Add a LAN FTP server with file browsing, transfers, and download resume.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 

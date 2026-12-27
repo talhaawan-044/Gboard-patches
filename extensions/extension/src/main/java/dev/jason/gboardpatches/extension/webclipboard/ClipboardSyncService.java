@@ -422,7 +422,9 @@ public final class ClipboardSyncService extends Service {
         ClipboardManager.OnPrimaryClipChangedListener listener = () -> {
             try {
                 ClipData clipData = currentPrimaryClip(clipboardManager);
-                if (clipData == null || isWebClipboardEcho(clipData)) {
+                if (clipData == null
+                        || isWebClipboardEcho(clipData)
+                        || WebClipboardSensitivity.isSensitive(clipData)) {
                     return;
                 }
                 Uri imageUri = extractImageClipUri(clipData);
@@ -634,6 +636,11 @@ public final class ClipboardSyncService extends Service {
             return;
         }
         ClipData primaryClip = currentPrimaryClip(clipboardManager);
+        if (primaryClip == null
+                || isWebClipboardEcho(primaryClip)
+                || WebClipboardSensitivity.isSensitive(primaryClip)) {
+            return;
+        }
         Uri imageUri = extractImageClipUri(primaryClip);
         if (imageUri != null) {
             String mimeType = resolveImageClipMimeType(primaryClip, imageUri);

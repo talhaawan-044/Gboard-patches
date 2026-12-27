@@ -67,8 +67,8 @@ public final class LanFtpServerConfig {
                 DEFAULT_PASSIVE_PORT_END,
                 DEFAULT_MAX_SESSIONS,
                 DEFAULT_IDLE_TIMEOUT_SECONDS,
-                false,
                 true,
+                false,
                 username,
                 password,
                 rootTreeUri);

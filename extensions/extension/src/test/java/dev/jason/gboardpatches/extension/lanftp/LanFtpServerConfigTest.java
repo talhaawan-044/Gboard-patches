@@ -18,8 +18,8 @@ public final class LanFtpServerConfigTest {
         Assert.assertEquals(50009, config.passivePortEnd());
         Assert.assertEquals(4, config.maxSessions());
         Assert.assertEquals(5 * 60, config.idleTimeoutSeconds());
-        Assert.assertFalse(config.readOnly());
-        Assert.assertTrue(config.allowAnonymous());
+        Assert.assertTrue(config.readOnly());
+        Assert.assertFalse(config.allowAnonymous());
         Assert.assertEquals("gboard", config.username());
     }
 
